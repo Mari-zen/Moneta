@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Брось монетку</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#141021;color:#fff;font-family:sans-serif}
+#coin{font-size:44px;width:180px;height:180px;border-radius:50%;background:#e8b84a;color:#3a2600;display:flex;align-items:center;justify-content:center}
+.spin{animation:spin 1s}
+@keyframes spin{to{transform:rotateY(1440deg)}}
+button{margin-top:40px;font-size:20px;padding:14px 28px;border:0;border-radius:12px}
+</style>
+</head>
+<body>
+<h2>Задай вопрос про себя</h2>
+<div id="coin">?</div>
+<button id="btn">Бросить монетку</button>
+<script>
+if (window.Telegram) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+const coin = document.getElementById('coin');
+const btn = document.getElementById('btn');
+btn.onclick = () => {
+  btn.disabled = true;
+  coin.textContent = '';
+  coin.classList.add('spin');
+  setTimeout(() => {
+    coin.classList.remove('spin');
+    coin.textContent = Math.random() < 0.5 ? 'ДА' : 'НЕТ';
+    btn.disabled = false;
+  }, 1000);
+};
+</script>
+</body>
+</html>
