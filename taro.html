@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта дня</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;min-height:100vh;background:#1d1633;color:#f6efe0;font-family:Georgia,serif;text-align:center}
+main{padding:28px 20px;max-width:420px;margin:auto}
+#card{width:200px;min-height:300px;margin:20px auto;border:3px solid #e8b84a;border-radius:16px;background:#2b2150;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;box-sizing:content-box}
+#icon{font-size:80px}
+#icon img{width:200px;display:block;border-radius:8px}
+#name{font-size:24px;margin-top:14px;color:#e8b84a}
+#card.flip{animation:flip .8s}
+@keyframes flip{from{transform:rotateY(180deg)}}
+p{font-size:18px;line-height:1.5}
+h3{color:#e8b84a;margin-bottom:0}
+button{font-size:20px;padding:14px 30px;border:0;border-radius:12px;background:#e8b84a;color:#2b1d00}
+</style>
+</head>
+<body>
+<main>
+<h2>Твоя карта дня</h2>
+<div id="card"><div id="icon">🔮</div><div id="name"></div></div>
+<button id="btn">Вытянуть карту</button>
+<div id="text"></div>
+</main>
+<script>
+if (window.Telegram) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+const cards = [
+['🎒','Шут','Где вы боитесь начать, потому что не знаете всего заранее?','Мне можно пробовать и ошибаться.'],
+['🪄','Маг','У вас уже есть всё для первого шага. Что вы откладываете?','Я могу начать с того, что есть.'],
+['🌙','Верховная Жрица','Прислушайтесь к тому, что внутри. Ответ уже шевелится.','Я слышу себя.'],
+['🌾','Императрица','Позаботьтесь о теле: еда, сон, тепло.','Мне можно беречь себя.'],
+['👑','Император','Наведите порядок в одном деле. В одном, не во всех.','Я держу свою жизнь в руках.'],
+['📜','Иерофант','Чьё правило вы выполняете? Оно вам ещё подходит?','Я выбираю, во что мне верить.'],
+['💞','Влюблённые','Перед вами выбор. Чего хотите лично вы?','Я выбираю честно.'],
+['🐎','Колесница','Не распыляйтесь. Выберите направление и двигайтесь.','Я иду к своей цели.'],
+['🦁','Сила','Там, где хочется рявкнуть, попробуйте спокойно.','Моя сила в спокойствии.'],
+['🏮','Отшельник','Побудьте в тишине, без чужих советов.','Мне хорошо наедине с собой.'],
+['🎡','Колесо Фортуны','Что-то меняется. Не держитесь за вчерашнее.','Перемены мне по силам.'],
+['⚖️','Справедливость','Посмотрите на факты, а не на свои догадки.','Я смотрю на вещи честно.'],
+['🙃','Повешенный','Не давите. Взгляните на ситуацию с другой стороны.','Мне можно взять паузу.'],
+['🍂','Смерть','Что уже закончилось, а вы всё тащите? Это про перемены, не пугайтесь.','Я отпускаю старое.'],
+['🏺','Умеренность','Без крайностей. Всего понемногу.','Я нахожу свою меру.'],
+['⛓️','Дьявол','Что держит вас на крючке: привычка, человек, телефон?','Я замечаю, что мной управляет.'],
+['⚡','Башня','Если что-то рушится, посмотрите, на чём оно стояло.','Я выдержу перемены.'],
+['⭐','Звезда','Вспомните, о чём вы мечтали. Это ещё живо?','У меня есть надежда.'],
+['🌫️','Луна','Не всё так, как кажется. Не решайте на тревоге.','Мне не нужно верить каждому страху.'],
+['☀️','Солнце','Замечайте хорошее и не ищите в нём подвох.','Мне можно радоваться.'],
+['📯','Суд','Вас что-то зовёт. Хватит переносить на понедельник.','Я слышу свой зов и отвечаю.'],
+['🌍','Мир','Доведите начатое до конца и похвалите себя.','За моими плечами большой путь.']
+];
+const $ = id => document.getElementById(id);
+const today = new Date().toDateString();
+function show(i){
+  const c = cards[i];
+  const files = ['00_Fool','01_Magician','02_High_Priestess','03_Empress','04_Emperor','05_Hierophant','06_Lovers','07_Chariot','08_Strength','09_Hermit','10_Wheel_of_Fortune','11_Justice','12_Hanged_Man','13_Death','14_Temperance','15_Devil','16_Tower','17_Star','18_Moon','19_Sun','20_Judgement','21_World'];
+  const img = new Image();
+  img.alt = c[1];
+  img.onerror = () => { $('icon').textContent = '🔮'; };
+  img.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_' + files[i] + '.jpg?width=500';
+  $('icon').replaceChildren(img);
+  $('name').textContent = c[1];
+  $('card').classList.add('flip');
+  $('text').innerHTML = '<h3>Обратите внимание</h3><p>'+c[2]+'</p><h3>Аффирмация дня</h3><p>'+c[3]+'</p><p>Завтра будет новая карта 🌙</p>';
+  $('btn').style.display = 'none';
+}
+try {
+  const s = JSON.parse(localStorage.getItem('karta'));
+  if (s && s.day === today && cards[s.i]) show(s.i);
+} catch(e) {}
+$('btn').onclick = () => {
+  const i = Math.floor(Math.random()*cards.length);
+  try { localStorage.setItem('karta', JSON.stringify({day:today,i:i})); } catch(e) {}
+  show(i);
+};
+</script>
+</body>
+</html>
